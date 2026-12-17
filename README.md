@@ -1,113 +1,134 @@
-# 数据预处理 - Data Preprocessing
+# Data Acquisition & Preprocessing (数据采集与预处理)
 
-> **基于数据科学的Python数据预处理实战项目库**  
-> 仓库教材配套：《Python数据预处理（微课版）》（汪静，人民邮电出版社）
-
----
-
-## 📚 项目概述
-
-本仓库是《Python数据预处理（微课版）》教材的配套实践资源库。通过**数据科学工具与网络爬虫技术**（Python + Jupyter Notebook）重构传统数据教学，全面覆盖了数据采集、清洗、格式变换、结构堆叠与词云可视化等核心预处理流程。
-
-**核心特色：**
-* 🛠️ **工具驱动**：基于 `requests`、`lxml`、`pandas`、`numpy`、`jieba`、`wordcloud` 等科学计算和文本处理库。
-* 🎬 **真实场景**：项目以“猫眼电影”、“豆瓣电影”、“京东商品评论”等热门真实数据为载体，兼具实用性与趣味性。
-* 📊 **可视化闭环**：所有案例均包含从“网络底层请求 -> 结构化清洗数据 -> PrettyTable高阶表格输出 -> 高清词云大屏渲染”的闭环链路。
+> **A Practical Python & Jupyter Notebook Course Repository for Data Acquisition and Preprocessing**  
+> Companion repository for *Python Data Preprocessing (Micro-course Edition)* (*《Python数据预处理（微课版）》*, by Wang Jing, Posts & Telecom Press)
 
 ---
 
-## 📂 文件结构
+## 📚 Overview
+
+This repository provides hands-on teaching notebooks and real-world case studies for the *Data Acquisition & Preprocessing* course. Powered by **Python** and **Jupyter Notebook**, it walks learners through the full data pipeline—from web scraping and multi-source I/O (Excel, CSV, JSON, MySQL) to data cleaning, transformation, merging, and visualization.
+
+### Key Highlights
+* **Tool-Driven Workflow**: Built on mainstream Python data and scraping libraries including `requests`, `lxml`, `pandas`, `numpy`, `sqlalchemy`, `jieba`, `wordcloud`, `matplotlib`, `seaborn`, and `prettytable`.
+* **Real-World Scenarios**: Features live web data from Maoyan Movies, Douban Top 250, Classical Chinese Poetry, and JD.com product reviews, alongside structured business datasets (job postings, sales, weather, and music records).
+* **End-to-End Pipeline**: Connects raw HTTP/JSONP requests → structured parsing & cleaning → relational merging → console table formatting (`PrettyTable`) and high-resolution visualizations (histograms, KDE plots, and 900 DPI word clouds).
+
+---
+
+## 📂 Repository Structure
 
 ```text
 Data-Preprocessing/
-├── 案例1：电影、名言数据爬取.ipynb      # 基础篇：HTTP请求、lxml解析、PrettyTable矩阵堆叠
-├── 案例2：京东手机评论词云分析.ipynb    # 进阶篇：JSONP逆向、jieba分词、900DPI词云渲染
-├── 案例3：数据清洗与合并.ipynb          # 核心篇：缺失值处理、异常值检测、多源数据融合
-├── 案例4：数据分组与透视表.ipynb        # 分析篇：GroupBy聚合、交叉透视表、多维统计
-└── data/                              # 数据输出目录（CSV/词云图等自动生成产物）
+├── 第二章 - pandas入门.ipynb                       # Series & DataFrame creation, indexing, sorting, filtering
+├── 第三章 - 数据获取.ipynb                         # Reading/writing XLSX, CSV, TXT, JSON, and MySQL databases
+├── 第四章 - 数据合并.ipynb                         # concat (horizontal/vertical), merge (joins), combine_first
+├── 第五章 - 数据清洗.ipynb                         # Missing values, duplicates, outlier detection (Hist + KDE)
+├── 第六章 - 数据变换.ipynb                         # Type casting, string extraction, formatting, mapping & apply
+├── 期中考试.ipynb                                  # Midterm lab: end-to-end student grade processing & CSV export
+├── 案例1：电影、名言数据爬取.ipynb                 # Case Study 1: Maoyan, Douban & Classical Poetry scraping
+├── 案例2：京东评论爬取+评论词云图生成.ipynb        # Case Study 2: JD.com JSONP scraping, jieba & 900 DPI word cloud
+└── data/                                          # Sample datasets & generated outputs (CSV / PNG)
 ```
 
 ---
 
-## 🚀 4大核心实战项目
+## 🚀 Core Real-World Case Studies
 
-### 1️⃣ 影视大数据采集（猫眼电影 TOP10/100）
-* **场景应用**：自动化抓取猫眼电影榜单的历史销售与评分数据。
-* **核心技术**：requests.get() 伪装请求 + lxml.etree.HTML() 异步节点匹配 + random.uniform() 随机延迟反爬。
-* **关键产出**：多页自动化遍历抓取，过滤清洗掉“主演：”与“上映时间：”前缀纯文本，输出标准结构化的 maoyan_top100.csv 文件。
-* **📎 对应文件**：[案例1：电影、名言数据爬取.ipynb](./案例1：电影、名言数据爬取.ipynb)
-
----
-
-### 2️⃣ 跨平台数据融合（豆瓣电影 TOP250 全量爬取）
-* **场景应用**：深度爬取豆瓣电影核心字段，为后续多源数据融合分析做准备。
-* **核心技术**：re.search() 正则表达式跨行二次提取 + 字符串空白符批量清理（.strip()）+ 动态页码 start={} 步长迭代。
-* **核心产出**：精准切分出“导演”、“主演”、“年份”、“国家”及“电影短评”等高级字段，生成高质量 douban_top250.csv。
-* **📎 对应文件**：[案例1：电影、名言数据爬取.ipynb](./案例1：电影、名言数据爬取.ipynb)
+### 1️⃣ Box Office & Movie Scraping (Maoyan Top 10 / Top 100)
+* **Scenario**: Automatically collecting movie titles, cast lists, release dates, and ratings from Maoyan's Top 100 board.
+* **Key Techniques**: Custom HTTP headers with `requests.get()` + XPath extraction via `lxml.etree.HTML()` + polite crawling using randomized delays (`time.sleep(random.uniform(1, 3))`).
+* **Deliverables**: Multi-page pagination, prefix stripping (`主演：`, `上映时间：`), and structured export to `maoyan_top100.csv`.
+* **📎 Notebook**: [案例1：电影、名言数据爬取.ipynb](./案例1：电影、名言数据爬取.ipynb)
 
 ---
 
-### 3️⃣ 古诗文大数据与高阶表格美化（PrettyTable 矩阵堆叠）
-* **场景应用**：抓取古诗文网中特定主题（如“春节”）的名言名句。
-* **核心技术**：np.arange() 矩阵序列生成 + np.stack() 多维数组合并 + np.transpose() 矩阵转置。
-* **高阶表格呈现**：使用 PrettyTable 库将多维 NumPy 矩阵数据一键转换为对齐的高清字符控制台网格表格：
+### 2️⃣ Multi-Field Movie Extraction (Douban Top 250)
+* **Scenario**: Scraping rich metadata across all 10 pages of Douban's Top 250 movies for downstream analysis and cross-platform merging.
+* **Key Techniques**: Dynamic pagination (`start=0..225`) + XPath parsing + regular expression extraction (`re.search()`) for directors and actors + batch whitespace normalization.
+* **Deliverables**: Cleanly parsed fields (title, director, cast, year, country, genre, rating, vote count, and quote) exported to `douban_top250.csv`.
+* **📎 Notebook**: [案例1：电影、名言数据爬取.ipynb](./案例1：电影、名言数据爬取.ipynb)
+
+---
+
+### 3️⃣ Classical Poetry Scraping & Matrix Formatting (`PrettyTable`)
+* **Scenario**: Collecting thematic classical Chinese quotes (e.g., Spring Festival poems) and rendering publication-grade console tables.
+* **Key Techniques**: XPath extraction + NumPy array indexing & stacking (`np.arange()`, `np.stack()`, `np.transpose()`) + `PrettyTable` grid formatting.
+* **Sample Output**:
 ```text
 +------+--------------------------------------------------+----------------------------------+
-
 | 序号 |                       名言                       |               出处               |
 +------+--------------------------------------------------+----------------------------------+
-
 |  1   |         爆竹声中一岁除，春风送暖入屠苏。         |          王安石《元日》          |
 |  2   |             愿得长如此，年年物候新。             |        卢照邻《元日述怀》        |
 +------+--------------------------------------------------+----------------------------------+
 ```
-* **📎 对应文件**：[案例1：电影、名言数据爬取.ipynb](./案例1：电影、名言数据爬取.ipynb)
+* **📎 Notebook**: [案例1：电影、名言数据爬取.ipynb](./案例1：电影、名言数据爬取.ipynb)
 
 ---
 
-### 4️⃣ 商业电商文本流挖掘（京东商品评论舆情词云）
-* **场景应用**：对京东特定高热度商品的上千条买家真实评论进行自动化舆情分析。
-* **核心技术**：json.loads() 跨域回调解包（JSONP 逆向拦截）+ jieba.cut() 结巴分词 + Counter 中文高频词频统计。
-* **可视化表达**：配置 wordcloud.WordCloud 矩阵渲染大屏，配合 matplotlib.pyplot 导出无损高清（DPI 900）的商品好评/差评情感词云图。
-* **📎 对应文件**：[案例2：京东手机评论词云分析.ipynb](./案例2：京东手机评论词云分析.ipynb)
+### 4️⃣ E-Commerce Review Mining & Word Cloud (JD.com)
+* **Scenario**: Harvesting 1,000 customer reviews from a trending JD.com smartphone listing for text mining and visual sentiment overview.
+* **Key Techniques**: JSONP callback stripping & `json.loads()` parsing + Chinese word segmentation (`jieba.cut()`) + word frequency counting (`collections.Counter`).
+* **Deliverables**: Structured review archive (`jd_comments.csv`) and a high-resolution **900 DPI** Chinese word cloud rendered with `wordcloud` and `matplotlib`.
+* **📎 Notebook**: [案例2：京东评论爬取+评论词云图生成.ipynb](./案例2：京东评论爬取+评论词云图生成.ipynb)
 
 ---
 
-## 🛠️ 环境配置
-### 依赖库安装
-```bash
-pip install requests lxml pandas numpy jieba wordcloud matplotlib prettytable
-```
+## 📖 Curriculum Modules Overview
 
-### 运行方式
-* **本地运行**：
-```bash
-jupyter notebook "数据爬取与初步清洗.ipynb"
-```
-
-* **在线运行（推荐）**：可以直接将 .ipynb 文件上传至 Google Colab 或 Kaggle 平台一键在线执行。
-
----
-
-## 📖 学习路径与教学建议
-### 🔰 初学者建议
-* **运行第一个单元格**，确保 requests 和 lxml 成功加载，理解 HTTP 状态码 200 OK 的含义。
-* **学习使用 XPath 语法**：（如 //div[@class="info"]）精准定位网页元素。
-* **体会网络爬虫**：设置 time.sleep() 随机暂停对保护目标服务器和防范 IP 被封锁的必要性。
-
-### 🎯 进阶者扩展
-* **数据清洗实验**：尝试使用 pandas 读入生成的 csv 文件，处理缺失值（NaN）与异常字符。
-* **文本分词实验**：修改 wordcloud 词云配置，建立自己的中文“停用词表（Stopwords）”，过滤掉“东西”、“不错”等无意义商业高频词。
-
----
-
-## 🎓 教学特色对比
-
-| 维度 | 传统数据处理教学 | 本配套创新项目库 |
+| Module | Topics Covered | Practical Exercises |
 | :--- | :--- | :--- |
-| 集合/表格提取 | 繁琐的数据类型肉眼排查，配以粗略的文本打印 | 利用 NumPy 与 PrettyTable，一键矩阵堆叠并获取精确解集输出 |
-| 文本分词与特征 | 复杂的提取规则推导，难以处理长文本的真实数据 | 结合真实商业/多源数据，进行全自动分词流与高频词频统计 |
-| 结果反馈呈现 | 局限于文本框输出，难以直观展现舆情结论 | 约束区域自动化着色，支持多维度、高清 900 DPI 词云大屏智能枚举 |
+| **Pandas Fundamentals** | `Series` & `DataFrame` creation, attributes, `loc`/`iloc`, CRUD, sorting, filtering | Student gradebook management |
+| **Multi-Source Data I/O** | `read_excel`, `read_csv`, `read_table`, `read_json`, MySQL via `SQLAlchemy` & `PyMySQL` | Multi-format export & SQL table CRUD |
+| **Data Merging** | Horizontal/vertical `concat`, SQL-style `merge` (`left`/`right`/`inner`/`outer`), `combine_first` | Brand sales, student records & NetEase Music datasets |
+| **Data Cleaning** | `dropna`/`fillna`, `duplicated`/`drop_duplicates`, range filtering, histogram + KDE outlier plots | Online job postings & movie rating cleaning |
+| **Data Transformation** | `astype`, `to_numeric`, `round`, percentage & thousand-separator formatting, `replace`, `apply` | Sales growth formatting, BMI, score & weather grading |
+| **Midterm Lab** | End-to-end `Series` → `DataFrame` workflow, indexing, aggregation, sorting & CSV verification | Class midterm score processing |
 
-## 🤝 贡献指南
-我们非常欢迎社区开发者与广大一线教师提交新的教学项目案例（如 Bilibili 弹幕预处理、微博热搜清洗等），或对现有内容提出优化与改进建议！
+---
+
+## 🛠️ Environment Setup
+
+### Install Dependencies
+```bash
+pip install requests lxml pandas numpy openpyxl xlrd pymysql sqlalchemy jieba wordcloud matplotlib seaborn prettytable
+```
+
+### How to Run
+* **Run Locally**:
+  ```bash
+  jupyter notebook
+  ```
+  Then open any `.ipynb` file from the Jupyter dashboard.
+* **Run Online (Recommended)**:
+  Upload the `.ipynb` files directly to **Google Colab** or **Kaggle** for zero-setup execution.
+
+> **Tip**: Before running the I/O and preprocessing notebooks locally, update the sample file paths (e.g., `./data/...`) and your local MySQL credentials where applicable.
+
+---
+
+## 🎓 Learning Path & Pedagogical Advantages
+
+### Recommended Learning Path
+1. **Foundations**: Start with *Pandas Fundamentals* and *Data I/O* to get comfortable with tabular structures and file/database pipelines.
+2. **Core Preprocessing**: Progress through *Data Merging → Data Cleaning → Data Transformation* to master real-world dirty data handling.
+3. **Applied Scraping & NLP**: Run *Case Studies 1 & 2* to practice HTTP status codes, XPath selectors, polite rate-limiting (`time.sleep`), and custom Chinese stopword filtering.
+
+### Comparison with Traditional Instruction
+
+| Dimension | Traditional Approach | This Repository's Approach |
+| :--- | :--- | :--- |
+| **Data Acquisition** | Static toy spreadsheets with no collection context | Live web scraping (`requests` + `lxml`/JSONP) and MySQL integration |
+| **Cleaning & Merging** | Manual spreadsheet edits prone to human error | Reproducible, scriptable Pandas pipelines for missing values, duplicates, and multi-table joins |
+| **Text Mining & Visuals** | Plain-text console dumps with limited interpretability | Automated Chinese tokenization (`jieba`), distribution/KDE plots, and 900 DPI word clouds |
+
+---
+
+## 🤝 Contributing
+
+Contributions from educators, students, and developers are warmly welcome! Feel free to submit a pull request or open an issue with new preprocessing cases (e.g., Bilibili danmaku cleaning, social media trend analysis) or improvements.
+
+## 📄 License
+
+This project is open-sourced for educational purposes. Feel free to use and adapt it with attribution.
